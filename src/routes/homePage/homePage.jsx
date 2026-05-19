@@ -1,7 +1,15 @@
 import SearchBar from "../../components/searchBar/SearchBar";
 import "./homePage.scss";
+import { useContext } from "react";
+import { AuthContext } from "../../context/AuthContext";
 
 function HomePage() {
+
+  const {currentUser} = useContext(AuthContext)
+
+  console.log("current user" , currentUser)
+
+  
   return (
     <div className="homePage">
       <div className="textContainer">

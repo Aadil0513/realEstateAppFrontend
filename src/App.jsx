@@ -1,14 +1,16 @@
-import HomePage from "./routes/homePage/homePage";
+import HomePage from "./routes/homePage/homePage.jsx";
 import {
   createBrowserRouter,
   RouterProvider,
 } from "react-router-dom";
-import ListPage from "./routes/listPage/listPage";
-import Layout from "./routes/layout/layout";
-import SinglePage from "./routes/singlePage/singlePage";
-import ProfilePage from "./routes/profilePage/profilePage";
+import ListPage from "./routes/listPage/listPage.jsx";
+import {Layout, RequireAuth} from "./routes/layout/layout.jsx";
+import SinglePage from "./routes/singlePage/singlePage.jsx";
+import ProfilePage from "./routes/profilePage/profilePage.jsx";
+import ProfileUpdatePage from "./routes/profileUpdatePage/profileUpdatePage.jsx"
 import Login from "./routes/login/login";
-import Register from "./routes/register/register";
+import Register from "./routes/register/register.jsx";
+// import ProfileUpdatePage from "./routes/profileUpdatePage/ProfileUpdatePage"
 
 function App() {
   const router = createBrowserRouter([
@@ -28,10 +30,7 @@ function App() {
           path:"/:id",
           element:<SinglePage/>
         },
-        {
-          path:"/profile",
-          element:<ProfilePage/>
-        },
+       
         {
           path:"/login",
           element:<Login/>
@@ -40,6 +39,18 @@ function App() {
           path:"/register",
           element:<Register/>
         }
+      ]
+    },{
+      path:"/",
+      element:<RequireAuth/>,
+      children:[ {
+          path:"/profile",
+          element:<ProfilePage/>
+        },
+      {
+      path: "/profileUpdate",
+      element: <ProfileUpdatePage />,
+    }
       ]
     }
   ]);

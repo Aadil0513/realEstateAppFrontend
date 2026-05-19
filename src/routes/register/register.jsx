@@ -1,40 +1,48 @@
 import "./register.scss";
-import { Link } from "react-router-dom";
+import { Link, useNavigate } from "react-router-dom";
 import axios from "axios";
+import { useState } from "react";
+import apiRequest from "../../lib/apiRequest.js"
 
 function Register() {
+  const navigate = useNavigate();
+  const [error, setError] = useState("");
+  const [isloading , setIsloading] = useState(false)
 
-  const handleSubmit = async (e)=>{
 
-    e.preventDefault()
+  const handleSubmit = async (e) => {
+    e.preventDefault();
     const formData = new FormData(e.target);
+
+    setIsloading(true)
+    setError("")
     
 
-    const username = formData.get("username")
-    const email = formData.get("email")
-    const password = formData.get("password")
+    const username = formData.get("username");
+    const email = formData.get("email");
+    const password = formData.get("password");
 
-console.log(username ,email ,password)
+    console.log(username, email, password);
 
-try {
+    try {
+      const res = await apiRequest.post("/auth/register", {
+        username,
+        email,
+        password,
+      });
 
-  const res = await axios.post("http://localhost:5000/api/auth/register" ,{
-    username ,
-    email,
-    password
-  })  
+      navigate("/login");
 
-  console.log("backend response" ,res.data)
-  
-} catch (error) {
-  
-  console.log(error);
-  
-}
+      // console.log("backend response", res.data);
+    } catch (err) {
+      console.log(err);
 
-
-
-  }
+      setError(err.response?.data?.message || "Something went wrong");
+    }finally{
+      setIsloading(false)
+    }
+   
+  };
   return (
     <div className="register">
       <div className="formContainer">
@@ -43,7 +51,8 @@ try {
           <input name="username" type="text" placeholder="Username" />
           <input name="email" type="text" placeholder="Email" />
           <input name="password" type="password" placeholder="Password" />
-          <button >Register</button>
+          <button disabled={isloading}>Register</button>
+          {error && <span>{error}</span>}
           <Link to="/login">Do you have an account?</Link>
         </form>
       </div>
